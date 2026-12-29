@@ -1,0 +1,9 @@
+VoxaChain - Open-Source Urban Vocal Chain Suite
+License: GNU General Public License v3.0 (GPL-3.0-or-later)
+
+This project uses:
+- JUCE 8 (AGPLv3/GPLv3 compatible for open-source distribution)
+- Signalsmith Stretch & Signalsmith Linear (MIT License)
+
+Original brand, DSP architecture, UI design, and factory presets created for
+educational, personal, and open-source music production use.

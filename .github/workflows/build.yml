@@ -1,0 +1,52 @@
+name: Build VoxaChain VST3 Suite
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure CMake (MSVC x64)
+        run: >
+          cmake -B build -G "Visual Studio 17 2022" -A x64
+          -DVOXACHAIN_BUILD_SUITE=ON
+          -DVOXACHAIN_BUILD_STANDALONE=ON
+          -DVOXACHAIN_BUILD_TESTS=ON
+      - name: Build VST3 Suite & Tests
+        run: cmake --build build --config Release --parallel
+      - name: Run DSP Tests
+        run: ctest --test-dir build -C Release --output-on-failure
+      - name: Upload Windows VST3 & Standalone
+        uses: actions/upload-artifact@v4
+        with:
+          name: VoxaChain-Windows-VST3-Standalone
+          path: |
+            build/*_artefacts/Release/VST3/*.vst3
+            build/VoxaChain_artefacts/Release/Standalone/*.exe
+
+  build-linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install JUCE deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            ninja-build libasound2-dev libfreetype-dev libfontconfig1-dev \
+            libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev \
+            libxcomposite-dev libxext-dev libgl1-mesa-dev libcurl4-openssl-dev pkg-config
+      - name: Configure
+        run: >
+          cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          -DVOXACHAIN_BUILD_SUITE=ON
+          -DVOXACHAIN_BUILD_STANDALONE=OFF
+          -DVOXACHAIN_BUILD_TESTS=ON
+      - name: Build
+        run: cmake --build build --parallel
+      - name: Run DSP Tests
+        run: ctest --test-dir build --output-on-failure
