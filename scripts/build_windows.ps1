@@ -7,7 +7,7 @@ param(
 $ErrorActionPreference = "Stop"
 
 Write-Host "==> Configurando VoxaChain para Windows (VST3)..." -ForegroundColor Cyan
-cmake -B build-win -G "Visual Studio 17 2022" -A x64 `
+cmake -B build-win -A x64 `
     -DCMAKE_BUILD_TYPE=$BuildType `
     -DVOXACHAIN_BUILD_SUITE=$BuildSuite `
     -DVOXACHAIN_BUILD_STANDALONE=$BuildStandalone `
