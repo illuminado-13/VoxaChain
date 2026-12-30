@@ -47,7 +47,7 @@ inline float softClipTanh(float x) noexcept
 }
 
 // Fast rational soft clip for warm analog knees
-inline float softClipPadé(float x) noexcept
+inline float softClipPade(float x) noexcept
 {
     x = clampf(x, -3.0f, 3.0f);
     const float x2 = x * x;

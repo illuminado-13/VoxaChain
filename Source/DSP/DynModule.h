@@ -222,8 +222,8 @@ public:
                 const size_t osN = osBlk.getNumSamples();
                 for (size_t i = 0; i < osN; ++i)
                 {
-                    oL[i] = sanitize(softClipPadé(oL[i] * drive) * compG);
-                    oR[i] = sanitize(softClipPadé(oR[i] * drive) * compG);
+                    oL[i] = sanitize(softClipPade(oL[i] * drive) * compG);
+                    oR[i] = sanitize(softClipPade(oR[i] * drive) * compG);
                 }
                 tapeOs->processSamplesDown(blk);
             }
@@ -231,8 +231,8 @@ public:
             {
                 for (int i = 0; i < numSamples; ++i)
                 {
-                    L[i] = sanitize(softClipPadé(L[i] * drive) * compG);
-                    R[i] = sanitize(softClipPadé(R[i] * drive) * compG);
+                    L[i] = sanitize(softClipPade(L[i] * drive) * compG);
+                    R[i] = sanitize(softClipPade(R[i] * drive) * compG);
                 }
             }
             for (int i = 0; i < numSamples; ++i)

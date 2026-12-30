@@ -44,6 +44,11 @@ public:
 
     void updateLabels()
     {
+        // Guard against being invoked (e.g. by the ComboBox attachment's initial
+        // update, or by the typeBox onChange) before the knobs have been created.
+        if (k1 == nullptr || k2 == nullptr)
+            return;
+
         const int typeIdx = std::max(0, typeBox.getSelectedId() - 1);
         const auto labels = dsp::getFxKnobLabels(static_cast<dsp::FxType>(typeIdx));
         k1->setLabel(labels[0]);

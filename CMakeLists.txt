@@ -83,7 +83,9 @@ target_compile_definitions(VoxaChainCore PUBLIC
 )
 
 if(MSVC)
-    target_compile_options(VoxaChainCore PUBLIC /W4 /O2 /permissive- /utf-8)
+    target_compile_options(VoxaChainCore PUBLIC /W4 /permissive- /utf-8)
+    # Apply optimisation only to non-Debug configurations (a Debug build must not force /O2)
+    target_compile_options(VoxaChainCore PUBLIC $<$<NOT:$<CONFIG:Debug>>:/O2>)
 else()
     target_compile_options(VoxaChainCore PUBLIC -Wall -Wextra -Wno-unused-parameter -fPIC)
     if(NOT CMAKE_BUILD_TYPE STREQUAL "Debug")

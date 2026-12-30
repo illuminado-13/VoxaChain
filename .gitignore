@@ -1,5 +1,9 @@
-build/
-build-win/
-*.zip
-.DS_Store
+﻿build/
+build-*/
+cmake-build-*/
 *.user
+*.pdb
+*.lib
+*.exp
+.DS_Store
+Thumbs.db

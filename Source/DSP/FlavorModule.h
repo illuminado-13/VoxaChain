@@ -158,8 +158,8 @@ public:
                 for (int i = 0; i < numSamples; ++i)
                 {
                     const float m = mixSmooth.next();
-                    const float wL = dcL.process(softClipPadé(lp.L.process(hp.L.process(L[i])) * grit) * 0.95f);
-                    const float wR = dcR.process(softClipPadé(lp.R.process(hp.R.process(R[i])) * grit) * 0.95f);
+                    const float wL = dcL.process(softClipPade(lp.L.process(hp.L.process(L[i])) * grit) * 0.95f);
+                    const float wR = dcR.process(softClipPade(lp.R.process(hp.R.process(R[i])) * grit) * 0.95f);
                     L[i] = sanitize(L[i] * (1.0f - m) + wL * m);
                     R[i] = sanitize(R[i] * (1.0f - m) + wR * m);
                 }

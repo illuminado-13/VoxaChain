@@ -292,8 +292,8 @@ public:
             float dlOut = delayL[static_cast<size_t>(i0)] + frac * (delayL[static_cast<size_t>(i1)] - delayL[static_cast<size_t>(i0)]);
             float drOut = delayR[static_cast<size_t>(i0)] + frac * (delayR[static_cast<size_t>(i1)] - delayR[static_cast<size_t>(i0)]);
 
-            dlOut = softClipPadé(delLp.L.process(delHp.L.process(dlOut)));
-            drOut = softClipPadé(delLp.R.process(delHp.R.process(drOut)));
+            dlOut = softClipPade(delLp.L.process(delHp.L.process(dlOut)));
+            drOut = softClipPade(delLp.R.process(delHp.R.process(drOut)));
 
             if (p.delayPingPong)
             {

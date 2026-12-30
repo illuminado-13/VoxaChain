@@ -201,7 +201,7 @@ private:
             {
                 // Transformer core soft saturation with subtle even bump
                 const float y = x * 1.08f;
-                return softClipPadé(y + 0.05f * drive * y * y) * 0.94f;
+                return softClipPade(y + 0.05f * drive * y * y) * 0.94f;
             }
             case PreampModel::Punch512:
             {

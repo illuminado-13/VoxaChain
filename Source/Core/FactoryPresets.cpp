@@ -92,7 +92,7 @@ const std::vector<VocalPreset>& getFactoryVocalPresets()
             { "Dominican Romance",  "Bachata",   0, 0.24f, 0.28f, 0.18f, 0.54f, 0.38f, 0, 0.40f, 0.26f, 2, 0.32f, 0.62f, 0.16f, 5, 0.42f }
         };
         for (const auto& s : leads)
-            list.push_back({ s.name, "LEAD", s.genre, true,
+            list.push_back({ juce::String(juce::CharPointer_UTF8(s.name)), "LEAD", juce::String(juce::CharPointer_UTF8(s.genre)), true,
                 baseLead(s.pre, s.drv, s.body, s.br, s.ret, s.hum, s.ch, s.cmp, s.air, s.af, s.rv, s.rdec, s.dm, s.ds, s.dk) });
 
         // --- 20 DUBS / BACKS PRESETS ---
@@ -129,7 +129,7 @@ const std::vector<VocalPreset>& getFactoryVocalPresets()
             p[id::fxOn] = 1.f;
             p[id::fx1Type] = (float)d.fxType;
             p[id::fx1P1] = 0.52f; p[id::fx1P2] = 0.48f; p[id::fx1Mix] = d.fxMix;
-            list.push_back({ d.name, "DUBS / BACKS", d.genre, true, std::move(p) });
+            list.push_back({ juce::String(juce::CharPointer_UTF8(d.name)), "DUBS / BACKS", juce::String(juce::CharPointer_UTF8(d.genre)), true, std::move(p) });
         }
 
         // --- 28 VOCAL FX PRESETS ---
@@ -172,7 +172,7 @@ const std::vector<VocalPreset>& getFactoryVocalPresets()
             p[id::fx1Type] = (float)v.f1; p[id::fx1P1] = v.f1a; p[id::fx1P2] = v.f1b; p[id::fx1Mix] = v.f1m;
             p[id::fx2Type] = (float)v.f2; p[id::fx2P1] = v.f2a; p[id::fx2P2] = v.f2b; p[id::fx2Mix] = v.f2m;
             p[id::fx3Type] = 0.f;
-            list.push_back({ v.name, "VOCAL FX", v.genre, true, std::move(p) });
+            list.push_back({ juce::String(juce::CharPointer_UTF8(v.name)), "VOCAL FX", juce::String(juce::CharPointer_UTF8(v.genre)), true, std::move(p) });
         }
 
         return list;
